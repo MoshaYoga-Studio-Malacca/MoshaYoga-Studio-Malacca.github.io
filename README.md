@@ -13,4 +13,4 @@ Open `index.html`, or serve this folder using any static web server.
 
 For GitHub Pages, publish the root directory of the `main` branch.
 
-Gallery imagery follows the first 10 media items in the supplied Google Maps gallery; items 2 and 8 use video cover images. Photo source: https://maps.app.goo.gl/fTPRgkry2vtwDLwP9
+Gallery imagery comes from the supplied Google Maps gallery. The timetable image has been removed; the gallery has 9 images, including 2 video cover images. Photo source: https://maps.app.goo.gl/fTPRgkry2vtwDLwP9
