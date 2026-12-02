@@ -13,7 +13,7 @@
   if(direction<0&&track.scrollLeft<=3) target=max;
   track.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:motion.matches?'instant':'smooth'});
  };
- const schedule=()=>{clearInterval(timer);timer=null;if(!paused&&!hover&&!focused&&inView&&!document.hidden&&!dialog.open)timer=setInterval(()=>move(1),3000);};
+ const schedule=()=>{clearInterval(timer);timer=null;if(!paused&&!hover&&!focused&&inView&&!document.hidden&&!dialog.open)timer=setInterval(()=>move(1),4000);};
  gallery.querySelector('[data-gallery="prev"]').addEventListener('click',()=>{move(-1);schedule();});
  gallery.querySelector('[data-gallery="next"]').addEventListener('click',()=>{move(1);schedule();});
  pause.addEventListener('click',()=>{paused=!paused;showState();schedule();});

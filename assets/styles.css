@@ -72,6 +72,3 @@ body,.top{background:#fff}.top{backdrop-filter:none}.nav{min-height:76px}.brand-
 .contact-button:focus-visible{outline:3px solid #e1edcf;outline-offset:5px}
 @media(max-width:450px){.contact-actions{grid-template-columns:1fr;gap:12px}.contact-button{min-height:58px}}
 @media(prefers-reduced-motion:reduce){.contact-button{transition:none}.contact-button:hover{transform:none}}
-
-/* Keep browser controls and automatic rendering in light mode. */
-:root{color-scheme:only light}
