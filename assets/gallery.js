@@ -19,11 +19,11 @@
  pause.addEventListener('click',()=>{paused=!paused;showState();schedule();});
  gallery.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hover=true;schedule();}});
  gallery.addEventListener('pointerleave',()=>{hover=false;schedule();});
- gallery.addEventListener('focusin',()=>{focused=true;schedule();});
- gallery.addEventListener('focusout',event=>{focused=gallery.contains(event.relatedTarget);schedule();});
+ gallery.addEventListener('focusin',event=>{focused=event.target.matches(':focus-visible');schedule();});
+ gallery.addEventListener('focusout',event=>{focused=gallery.contains(event.relatedTarget)&&event.relatedTarget.matches(':focus-visible');schedule();});
  track.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1);schedule();}});
- track.addEventListener('pointerdown',()=>{clearInterval(timer);timer=null;});
- track.addEventListener('pointerup',schedule);track.addEventListener('pointercancel',schedule);
+ gallery.addEventListener('pointerdown',()=>{focused=false;clearInterval(timer);timer=null;});
+ gallery.addEventListener('pointerup',schedule);gallery.addEventListener('pointercancel',schedule);
  document.addEventListener('visibilitychange',schedule);
  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;schedule();},{threshold:.15}).observe(gallery);}else{inView=true;}
  slides.forEach(slide=>slide.addEventListener('click',()=>{const image=slide.querySelector('img');large.src=image.src;large.alt=image.alt;dialog.showModal();schedule();}));

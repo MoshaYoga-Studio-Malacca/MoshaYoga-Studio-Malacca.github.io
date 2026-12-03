@@ -81,3 +81,6 @@ html{background-color:#fff}
 .top .navlinks a:not(.pill),.top .menu{color:#171b18}
 .top .menu{background:#fff;border-color:#171b1833}
 .top .navlinks .pill{background:#315d3d;color:#fff}
+
+/* Comfortable touch controls without widening the page. */
+@media(max-width:740px){.nav{gap:12px}.top .menu{min-width:72px;min-height:44px}.gallery-controls{flex-shrink:0}.gallery-heading>.eyebrow{min-width:0}.gallery-control{width:44px;height:44px;min-width:44px}.gallery-pause{width:auto;min-width:66px}}
