@@ -1,0 +1,27 @@
+/* The same studio palette is used for light and dark system preferences. */
+:root{--paper:#fff;--ink:#171b18;--muted:#606a62;--green:#466d48;--light:#dce7da;--line:#171b181f;color-scheme:only light;}
+html,body,main{background-color:#fff;color:#171b18}
+.top,.top .nav,.top .navlinks{background-color:#fff!important;color:#171b18;color-scheme:only light}
+.top .navlinks a:not(.pill),.top .menu{color:#171b18}
+.top .menu{background-color:#fff;border-color:#171b1833}
+.top .navlinks .pill,.pill{background-color:#315d3d;color:#fff}
+.section{background-color:#fff}
+.founder{background-color:#f6f8f4}
+.location{background-color:#f0f6ee}
+.location-card{background-color:#e2eee0}
+.service,.service:nth-child(n){background-color:#f5f8f3}
+.service:nth-child(even){background-color:#edf4ec}
+.contact,.footer{background-color:#203f2d;color:#f6f3eb}
+.contact p{color:#d0d8c9}
+.contact .eyebrow{color:#b9d8b9}
+.footer{color:#c2ccb9}
+.contact-whatsapp{background-color:#e1edcf;color:#203e30}
+.contact-facebook{background-color:#ffffff0a;color:#f6f3eb}
+.contact-button:hover{background-color:#f6f3eb;color:#203e30}
+.studio-slide,.studio-slide img{background-color:#e5eadd}
+.photo-dialog{background-color:#fff;color:#171b18}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#fff;--ink:#171b18;--muted:#606a62;--green:#466d48;--light:#dce7da;--line:#171b181f;color-scheme:only light;}
+ html,body,main{background-color:#fff;color:#171b18}
+ .top,.top .nav,.top .navlinks{background-color:#fff!important;color:#171b18;color-scheme:only light}
+}
