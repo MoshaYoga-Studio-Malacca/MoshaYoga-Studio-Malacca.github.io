@@ -72,3 +72,12 @@ body,.top{background:#fff}.top{backdrop-filter:none}.nav{min-height:76px}.brand-
 .contact-button:focus-visible{outline:3px solid #e1edcf;outline-offset:5px}
 @media(max-width:450px){.contact-actions{grid-template-columns:1fr;gap:12px}.contact-button{min-height:58px}}
 @media(prefers-reduced-motion:reduce){.contact-button{transition:none}.contact-button:hover{transform:none}}
+
+/* Use the light palette on every device, including browser-native controls. */
+:root{color-scheme:only light}
+html{background-color:#fff}
+.top{color-scheme:only light;background:#fff!important;color:#171b18;border-bottom:1px solid #171b181f}
+.top .nav,.top .navlinks{background:#fff;color:#171b18}
+.top .navlinks a:not(.pill),.top .menu{color:#171b18}
+.top .menu{background:#fff;border-color:#171b1833}
+.top .navlinks .pill{background:#315d3d;color:#fff}
