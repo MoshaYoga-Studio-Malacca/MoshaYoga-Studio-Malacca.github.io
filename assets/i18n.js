@@ -1,6 +1,6 @@
 (() => {
  const translations = {
-  "page-title": "Moksha Yoga 自在瑜伽 — 与自己重新连接",
+  "page-title": "Moksha Yoga Malacca | Amanda Goh",
   "nav-about": "关于我们",
   "nav-founder": "创始人",
   "nav-services": "课程",
