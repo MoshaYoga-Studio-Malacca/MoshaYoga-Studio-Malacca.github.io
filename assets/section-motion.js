@@ -3,8 +3,9 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches) return;
   const sections = document.querySelectorAll('main section');
-  sections.forEach(section => {
+  const prepareTitles=section=>{
     section.querySelectorAll('h1,h2').forEach(title => {
+      if(title.querySelector('.motion-char')) return;
       title.setAttribute('aria-label', title.innerText.trim().replace(/\s+/g, ' '));
       const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
       const nodes = [];
@@ -16,7 +17,7 @@
           if (!word) return;
           if (/^\s+$/.test(word)) { fragment.appendChild(document.createTextNode(word)); return; }
           const wrapper = document.createElement('span');
-          wrapper.className = 'motion-word';
+          wrapper.className = /\p{Script=Han}/u.test(word) ? 'motion-phrase' : 'motion-word';
           wrapper.setAttribute('aria-hidden', 'true');
           const characters = typeof Intl.Segmenter === 'function'
             ? Array.from(new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(word), part => part.segment)
@@ -34,6 +35,9 @@
       });
       title.style.setProperty('--char-step', Math.min(24, 600 / Math.max(index, 1)) + 'ms');
     });
+  };
+  sections.forEach(section => {
+    prepareTitles(section);
     section.querySelectorAll('h3,h4,p,blockquote,.eyebrow,.founder-copy .sub').forEach((element,index) => {
       element.classList.add('motion-rise');
       element.style.setProperty('--text-delay', Math.min(index * 65, 320) + 'ms');
@@ -47,4 +51,5 @@
     });
   }, {threshold:0, rootMargin:'0px 0px -10% 0px'});
   sections.forEach(section => observer.observe(section));
+  document.addEventListener('moksha:languagechange',()=>sections.forEach(prepareTitles));
 })();

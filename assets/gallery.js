@@ -4,7 +4,7 @@
  const dialog=document.querySelector('.photo-dialog'),large=dialog.querySelector('img');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  let paused=motion.matches,hover=false,focused=false,inView=false,timer=null;
- const showState=()=>{pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',(paused?'Play':'Pause')+' photo carousel');pause.setAttribute('aria-pressed',String(paused));};
+ const showState=()=>{pause.textContent=window.MokshaI18n.t(paused?'play':'pause');pause.setAttribute('aria-label',window.MokshaI18n.t(paused?'play-carousel':'pause-carousel'));pause.setAttribute('aria-pressed',String(paused));};
  const step=()=>slides.length>1?slides[1].offsetLeft-slides[0].offsetLeft:track.clientWidth;
  const move=direction=>{
   const max=track.scrollWidth-track.clientWidth;
@@ -31,5 +31,6 @@
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
  dialog.addEventListener('close',schedule);
  motion.addEventListener('change',()=>{if(motion.matches){paused=true;showState();schedule();}});
+ document.addEventListener('moksha:languagechange',()=>{showState();if(dialog.open){const source=slides.map(slide=>slide.querySelector('img')).find(img=>img.src===large.src);if(source)large.alt=source.alt;}});
  showState();schedule();
 })();
