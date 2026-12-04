@@ -34,7 +34,7 @@
       });
       title.style.setProperty('--char-step', Math.min(24, 600 / Math.max(index, 1)) + 'ms');
     });
-    section.querySelectorAll('h3,p,.eyebrow,.founder-copy .sub').forEach((element,index) => {
+    section.querySelectorAll('h3,h4,p,blockquote,.eyebrow,.founder-copy .sub').forEach((element,index) => {
       element.classList.add('motion-rise');
       element.style.setProperty('--text-delay', Math.min(index * 65, 320) + 'ms');
     });
