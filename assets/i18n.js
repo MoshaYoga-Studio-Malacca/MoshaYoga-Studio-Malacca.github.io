@@ -110,7 +110,22 @@
   "play": "播放",
   "pause": "暂停",
   "play-carousel": "播放照片走马灯",
-  "pause-carousel": "暂停照片走马灯"
+  "pause-carousel": "暂停照片走马灯",
+  "fees-heading": "課程收費",
+  "fee-yoga-title": "瑜伽課程",
+  "fee-yoga-title-description": "Foundation、Beginner、Yoga 與 Inside Flow 均適用以下收費。",
+  "fee-yoga-4": "4 堂課／4 週",
+  "fee-yoga-8": "8 堂課／4 週",
+  "fee-yoga-12": "12 堂課／4 週",
+  "fee-yoga-unlimited": "4 週內不限堂數",
+  "fee-drop-in": "單堂課",
+  "fee-aerial-title": "空中瑜伽",
+  "fee-aerial-title-description": "可選擇 4 週套票或單堂課。",
+  "fee-aerial-4": "4 堂課／4 週",
+  "fee-private-title": "私人課程",
+  "fee-private-title-description": "可選擇單堂課或 4 週套票。",
+  "fee-private-single": "每堂課",
+  "fee-private-4": "4 堂課／4 週"
 };
  const english = {menu:'Menu',close:'Close',play:'Play',pause:'Pause','play-carousel':'Play photo carousel','pause-carousel':'Pause photo carousel'};
  const bindings=[];
